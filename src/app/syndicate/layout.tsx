@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import './syndicate.css';
 
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--syn-display' });
-const sans = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--syn-sans' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--syn-mono' });
-
-const TITLE = 'BYBO Syndicate: an investor pool for India’s AI decade';
-const DESCRIPTION = 'An invite-only pool of investors backing AI-native companies, tech-enabled businesses and frontier tech. Curated deal flow and private demo days. Apply to join.';
+const TITLE = 'BYBO Syndicate: invest directly in growing Indian businesses';
+const DESCRIPTION = 'Reviewed investment opportunities in AI, technology and consumer brands. Choose recurring payments or equity. Apply to invest.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function SyndicateLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`syn ${display.variable} ${sans.variable} ${mono.variable}`}>{children}</div>;
+  return <div className="syn">{children}</div>;
 }

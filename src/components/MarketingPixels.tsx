@@ -120,16 +120,10 @@ export function MarketingPixels() {
   if (consent === "denied") return null;
 
   return (
-    <aside className="measurement-consent" aria-label="Website measurement choice">
-      <div>
-        <strong>Your choice about website measurement</strong>
-        <p>BYBO would like to use analytics to understand which pages are useful. These tools stay off unless you allow them.</p>
-        <a href="/privacy">Read privacy information</a>
-      </div>
-      <div>
-        <button type="button" className="button button-secondary" onClick={() => saveConsent("denied")}>Only necessary</button>
-        <button type="button" className="button" onClick={() => saveConsent("granted")}>Allow measurement</button>
-      </div>
+    <aside className="measurement-consent" aria-label="Cookie choice">
+      <p>Analytics cookies? <a href="/privacy">Privacy</a></p>
+      <button type="button" onClick={() => saveConsent("denied")}>No</button>
+      <button type="button" onClick={() => saveConsent("granted")}>Allow</button>
     </aside>
   );
 }
