@@ -1,37 +1,86 @@
-import type { ArtName } from './Art';
+import { Car, Clapperboard, Dumbbell, Film, GraduationCap, Globe, HeartPulse, Home, Layers, Megaphone, Rocket, ShoppingCart, Smartphone, Store, Users, Workflow, type LucideIcon } from 'lucide-react';
 
-/** Real businesses, described without their names. Revenue and terms go only to approved investors. */
+/**
+ * Real businesses listed on BYBO Syndicate. `meta` is each business's own
+ * website meta description, word for word. Revenue stays "After approval"
+ * on every listing; publish a figure only once the business confirms it.
+ */
 export type Deal = {
-  art: ArtName;
+  id: string;
+  brand: string;
+  logo: string;
+  site: string;
+  meta: string;
+  /** What kind of business it is, in a few words. */
   title: string;
+  /** Filter label. */
+  kind: string;
   sector: string;
-  about: string;
   customers: string;
   model: string;
-  /** The same, short enough for the hero list. */
   earns: string;
-  /** Shown on the card when BYBO or its parent has an interest in the business. */
-  related?: string;
+  /** Real ways customers use the business today, each with an icon. */
+  uses: { t: string; I: LucideIcon }[];
+  /** A plain fact an investor should know before reading the listing. */
+  note?: string;
 };
 
 export const DEALS: Deal[] = [
   {
-    art: 'ai',
-    title: 'AI lead conversion platform',
-    sector: 'AI software, B2B',
-    about: 'Answers, qualifies and follows up every customer enquiry across phone calls, WhatsApp, web chat and Instagram, then books the appointment.',
-    customers: 'Clinics, real estate, online stores, education and service businesses',
-    model: 'Monthly subscription plus usage packs',
-    earns: 'Monthly subscription',
+    id: 'lokazen', brand: 'Lokazen', logo: '/syndicate/logos/lokazen.svg', site: 'lokazen.in',
+    meta: 'Find shops, showrooms and restaurant space across 41 Bangalore zones. Matched to your brand using 47,000+ real outlets, not broker guesswork. Owners list their spaces with us.',
+    title: 'Commercial property platform', kind: 'Proptech', sector: 'Proptech, Bengaluru',
+    customers: 'Restaurant, café and retail brands opening new outlets, and property owners',
+    model: 'One-time plans and a success fee when a lease is signed', earns: 'Plans and success fees',
+    uses: [
+      { t: 'Café and quick-service brands finding their next outlet', I: Store },
+      { t: 'Retail brands shortlisting high-street shops', I: ShoppingCart },
+      { t: 'Property owners filling empty shops', I: Home },
+      { t: 'Expansion teams comparing rent and footfall across areas', I: Users },
+    ],
   },
   {
-    art: 'property',
-    title: 'Commercial property platform',
-    sector: 'Proptech, Bengaluru',
-    about: 'Matches restaurant and retail brands with shops and showrooms for rent, ranked on real rent, catchment and competition data.',
-    customers: 'Restaurant, café and retail brands opening new outlets, and property owners',
-    model: 'One-time plans and a success fee when a lease is signed',
-    earns: 'Plans and success fees',
-    related: 'Shares ownership with BYBO Syndicate',
+    id: 'proxe', brand: 'PROXe', logo: '/syndicate/logos/proxe.png', site: 'goproxe.com',
+    meta: 'AI lead conversion for SMBs. Every lead answered in seconds across chat, WhatsApp, Instagram, email and voice. Auto-qualify, follow-up, and convert.',
+    title: 'AI lead conversion platform', kind: 'AI software', sector: 'AI software, B2B',
+    customers: 'Clinics, real estate, online stores, coaching, gyms and car dealers',
+    model: 'Monthly subscription plus usage packs', earns: 'Monthly subscription',
+    uses: [
+      { t: 'Clinics booking appointments over WhatsApp and calls', I: HeartPulse },
+      { t: 'Real estate teams qualifying buyers and booking site visits', I: Home },
+      { t: 'Online stores following up abandoned carts', I: ShoppingCart },
+      { t: 'Coaching institutes qualifying student enquiries', I: GraduationCap },
+      { t: 'Gyms and studios booking trial sessions', I: Dumbbell },
+      { t: 'Car dealers booking test drives', I: Car },
+    ],
+  },
+  {
+    id: 'bcon', brand: 'BCON', logo: '/syndicate/logos/bcon.png', site: 'bconclub.com',
+    meta: 'Intelligent marketing systems. Powered by AI and human creativity.',
+    title: 'AI-first marketing studio', kind: 'Marketing', sector: 'Marketing and business apps',
+    customers: 'Consumer brands, film and entertainment, retail and growing businesses',
+    model: 'Project fees and monthly retainers', earns: 'Projects and retainers',
+    uses: [
+      { t: 'AI ad films for consumer brands', I: Clapperboard },
+      { t: 'Product launch campaigns', I: Rocket },
+      { t: 'Brand management and social content', I: Megaphone },
+      { t: 'Lead systems and business apps', I: Layers },
+    ],
+  },
+  {
+    id: 'bybo', brand: 'BYBO', logo: '/brand/bybo-mark.svg', site: 'bybo.in',
+    meta: 'BYBO builds systems that handle recurring work, connect your tools and bring the right decisions back to people.',
+    title: 'AI systems and digital studio', kind: 'AI services', sector: 'AI and web services, Bengaluru',
+    customers: 'Growing Indian businesses across clinics, real estate, retail, food and services',
+    model: 'Project fees, monthly plans and studio subscriptions', earns: 'Projects and subscriptions',
+    uses: [
+      { t: 'AI systems that take repeat work off a team', I: Workflow },
+      { t: 'Websites for clinics, real estate and retail', I: Globe },
+      { t: 'Mobile apps for customers and staff', I: Smartphone },
+      { t: 'Brand films and short videos', I: Film },
+    ],
+    note: 'BYBO runs BYBO Syndicate',
   },
 ];
+
+export const ON_REQUEST = 'After approval';

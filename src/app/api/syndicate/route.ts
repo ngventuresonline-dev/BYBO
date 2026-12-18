@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   const given = firstName(name);
   const ack = kind === 'investor'
     ? ['Thank you for applying to BYBO Syndicate.', 'A person reads every application. If it’s a fit, we’ll reach out for a short call before anything else happens.', 'A reminder we put on everything: early-stage investing is high-risk, and BYBO Syndicate is a network, not a fund or an offer of securities.']
-    : ['Thank you for your interest in BYBO Syndicate.', 'The founder track opens after the investor pool. You’re on the list and will hear first.'];
+    : ['Thank you for your interest in BYBO Syndicate.', 'We review every business before it is listed. If yours is a fit, we’ll write to you to set up a short call.'];
   await send(key, {
     to: [email],
     subject: `We have your ${kind === 'investor' ? 'application' : 'details'}, ${given}`,
