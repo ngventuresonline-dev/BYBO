@@ -35,11 +35,7 @@ body:has(.syn) { background: #f5f4f0; }
 .syn-white { background: #fff; }
 .syn-sub { margin-top: 10px; max-width: 62ch; }
 
-.syn-tabs { display: flex; gap: 24px; margin: 24px 0; border-bottom: 1px solid var(--rule); overflow-x: auto; }
-.syn-tabs button { padding: 12px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); font-weight: 500; white-space: nowrap; }
-.syn-tabs button[aria-pressed=true] { color: var(--navy-d); border-color: var(--navy); }
-.syn-tabs button:focus-visible { outline-offset: -2px; }
-.syn-deals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.syn-deals { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
 .syn-deal { display: flex; flex-direction: column; padding: 0 22px 22px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; overflow: hidden; }
 .syn-sample { color: inherit; border-color: currentColor; }
 .syn-sample { font-weight: 400; color: var(--soft); border: 1px solid var(--rule); border-radius: 3px; padding: 0 7px; }
@@ -194,33 +190,15 @@ body:has(.syn) { background: #f5f4f0; }
 .syn-board-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; background: var(--navy-d); color: #fff; }
 .syn .syn-board-top h2 { color: #fff; font-size: 1.15rem; letter-spacing: -.02em; }
 .syn-board-top span { font-size: .88rem; color: #cfcad8; }
-.syn-board table { width: 100%; border-collapse: collapse; text-align: left; }
-.syn-board :is(th, td) { padding: 12px 10px; vertical-align: top; border-bottom: 1px solid var(--rule); font-size: .96rem; line-height: 1.35; }
-.syn-board :is(th, td):first-child { padding-left: 22px; }
-.syn-board :is(th, td):last-child { padding-right: 22px; text-align: right; white-space: nowrap; }
-.syn-board thead th { padding-block: 10px; font-size: .84rem; font-weight: 400; color: var(--soft); }
-.syn-board tbody th { font-weight: 700; color: var(--navy-d); }
-.syn-board small { display: block; margin-top: 2px; font-size: .86rem; font-weight: 400; color: var(--soft); }
-.syn-board b { color: var(--navy); }
-.syn-board b[data-kind=equity] { color: var(--navy-d); }
-.syn-board > a { display: block; padding: 15px 22px; font-weight: 700; font-size: .94rem; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
-.syn-board > a:hover { background: var(--tint); }
 @media (max-width: 960px) { .syn-hero-grid { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 620px) {
   .syn-board-top { padding: 14px 16px; }
-  .syn-board :is(th, td) { padding: 11px 6px; font-size: .9rem; }
-  .syn-board :is(th, td):first-child { padding-left: 16px; }
-  .syn-board :is(th, td):last-child { padding-right: 16px; }
-  .syn-board small { font-size: .8rem; }
-  .syn-board > a { padding: 14px 16px; }
-}
+          }
 
 /* Icons */
 .syn-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 9px; background: #e6dbff; color: #4a1fa0; }
 .syn-ico svg { width: 22px; height: 22px; }
 .syn-deal-head { display: flex; align-items: center; gap: 13px; }
-.syn-board tbody th > div { display: flex; align-items: center; gap: 12px; }
-.syn-board tbody td { padding-top: 14px; }
 .syn .syn-facts dd { display: grid; gap: 14px; }
 
 /* Illustrations and their motion. data-play: wait (not reached yet), on (in view), rest (scrolled past). */
@@ -238,7 +216,7 @@ body:has(.syn) { background: #f5f4f0; }
   .syn-art [class^=l-] { animation-play-state: paused; }
   .syn-art[data-play=on] [class^=l-] { animation-play-state: running; }
   .syn-art .l-float { animation: syn-float 5s ease-in-out infinite; }
-  .syn-board tbody tr { animation: syn-row .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .syn-board-row { animation: syn-row .5s cubic-bezier(.2, .8, .2, 1) both; }
   .syn-deal { transition: transform .25s, box-shadow .25s; }
   .syn-deal:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -24px #1b103599; }
 }
@@ -248,8 +226,24 @@ body:has(.syn) { background: #f5f4f0; }
 @keyframes syn-row { from { opacity: 0; transform: translateY(10px); } }
 @keyframes syn-float { 50% { transform: translateY(-5px); } }
 @media (max-width: 620px) {
-  .syn-board .syn-ico { width: 32px; height: 32px; }
-  .syn-board .syn-ico svg { width: 18px; height: 18px; }
-  .syn-board tbody th > div { gap: 9px; }
-  .syn-checks-img { aspect-ratio: 480 / 460; }
+    .syn-checks-img { aspect-ratio: 480 / 460; }
+}
+
+/* Real listings */
+.syn-deal-img { height: auto; aspect-ratio: 360 / 200; }
+.syn-deal-head h3 { font-size: 1.35rem; }
+.syn-deal-about { margin-top: 16px; }
+.syn-deal dl dt { flex: none; }
+.syn-board-row { display: grid; grid-template-columns: auto 1.3fr 1fr; gap: 14px; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--rule); color: var(--text); }
+.syn-board-row:hover { background: #f7f4fd; }
+.syn-board-row b { display: block; line-height: 1.3; color: var(--navy-d); }
+.syn-board-row small { display: block; font-size: .84rem; line-height: 1.35; color: var(--soft); }
+.syn-board-fig b { margin-top: 4px; color: var(--navy); }
+.syn .syn-board > p { padding: 14px 22px; font-size: .9rem; }
+@media (max-width: 960px) { .syn-deals { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .syn-board-row { grid-template-columns: auto 1fr; padding: 18px 16px; row-gap: 14px; }
+  .syn-board-fig { grid-column: 2; display: flex; justify-content: space-between; gap: 12px; }
+  .syn-board-fig b { margin: 0; text-align: right; }
+  .syn .syn-board > p { padding: 13px 16px; }
 }
