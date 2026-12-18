@@ -1,7 +1,8 @@
-import { BrainCircuit, Building2, CookingPot, HeartPulse, ShoppingBag, Truck, type LucideIcon } from 'lucide-react';
+import { Bot, Building2, CookingPot, HeartPulse, Megaphone, MonitorSmartphone, ShoppingBag, Truck, type LucideIcon } from 'lucide-react';
 import type { ArtName } from './Art';
 
-const ICONS: Partial<Record<ArtName, LucideIcon>> = { food: CookingPot, ai: BrainCircuit, beauty: ShoppingBag, property: Building2, health: HeartPulse, logistics: Truck };
+/** One icon per kind of business, so no two listings share one. */
+const ICONS: Partial<Record<ArtName, LucideIcon>> = { food: CookingPot, ai: Bot, beauty: ShoppingBag, property: Building2, health: HeartPulse, logistics: Truck, marketing: Megaphone, studio: MonitorSmartphone };
 
 export function SectorIcon({ name }: { name: ArtName }) {
   const I = ICONS[name];

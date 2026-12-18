@@ -7,7 +7,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
  * violet range with a single amber accent each. They assemble once when scrolled
  * into view. Without JavaScript or with reduced motion they are simply still.
  */
-export type ArtName = 'food' | 'ai' | 'beauty' | 'property' | 'health' | 'logistics' | 'recurring' | 'equity' | 'checks';
+export type ArtName = 'food' | 'ai' | 'beauty' | 'property' | 'health' | 'logistics' | 'marketing' | 'studio' | 'recurring' | 'equity' | 'checks';
 
 type Tone = [top: string, left: string, right: string];
 const PALE: Tone = ['#ffffff', '#e4dcf6', '#cdbfec'];
@@ -145,6 +145,34 @@ const logistics = (() => {
   );
 })();
 
+const marketing = (() => {
+  const g = iso(176, 86, 9);
+  const board = (x: number, y: number, h: number, t: Tone, ink: string, i: number) => (
+    <In i={i}>{g.box(x + 1.3, y + 0.1, 0, 0.4, 0.4, 2.2, DEEP)}{g.box(x, y, 2.2, 3, 0.6, h, t)}{g.onLeft(y + 0.6, x + 0.4, 2.6 + h * 0.45, 2.2, h * 0.3, ink)}{g.onLeft(y + 0.6, x + 0.4, 2.6, 1.4, 0.35, ink)}</In>
+  );
+  return (
+    <>
+      <rect width="360" height="200" fill={BG} />
+      <In i={0}>{g.box(-2, -2, -0.5, 12, 12, 0.5, PALE)}</In>
+      {board(-0.6, 4, 3.4, DEEP, GLASS[0], 1)}{board(3.2, 4, 5.2, VIOLET, PALE[0], 2)}{board(7, 4, 2.6, GLASS, DEEP[1], 3)}
+      <g className="l-float"><In i={5}>{g.drum(4.7, 7.6, 0, 1.1, 0.5, AMBER)}</In></g>
+    </>
+  );
+})();
+
+const studio = (() => {
+  const g = iso(182, 100, 9.4);
+  return (
+    <>
+      <rect width="360" height="200" fill={NIGHT} />
+      <In i={0}>{g.box(-1.5, -1.5, -0.5, 12, 12, 0.5, DEEP)}</In>
+      <In i={1}>{g.box(2.6, 4.3, 0, 2.6, 1.4, 0.3, GLASS)}{g.box(3.6, 4.8, 0.3, 0.6, 0.5, 1.5, GLASS)}{g.box(0.4, 4.7, 1.8, 7, 0.5, 4.6, PALE)}{g.onLeft(5.2, 0.8, 2.3, 6.2, 3.7, VIOLET[1])}{g.onLeft(5.2, 1.3, 4.9, 3.2, 0.5, PALE[0])}{g.onLeft(5.2, 1.3, 4, 2, 0.35, GLASS[0])}{g.onLeft(5.2, 4.6, 2.8, 2, 1.6, AMBER[1])}</In>
+      <In i={3}>{g.box(8.2, 6.6, 0, 1.9, 0.4, 3.6, PALE)}{g.onLeft(7, 8.45, 0.5, 1.4, 2.7, DEEP[1])}{g.onLeft(7, 8.7, 2.3, 0.9, 0.3, GLASS[0])}</In>
+      <In i={4}>{g.box(-0.4, 7.6, 0, 3.4, 2.4, 0.25, GLASS)}{g.onTop(0.25, 0, 8, 2.6, 0.3, DEEP[1])}{g.onTop(0.25, 0, 8.7, 1.6, 0.3, DEEP[1])}</In>
+    </>
+  );
+})();
+
 const recurring = (() => {
   const g = iso(98, 160, 12);
   return (
@@ -205,7 +233,7 @@ const checks = (() => {
 })();
 
 const ART: Record<ArtName, [number, number, ReactNode]> = {
-  food: [360, 200, food], ai: [360, 200, ai], beauty: [360, 200, beauty], property: [360, 200, property], health: [360, 200, health], logistics: [360, 200, logistics],
+  food: [360, 200, food], ai: [360, 200, ai], beauty: [360, 200, beauty], property: [360, 200, property], health: [360, 200, health], logistics: [360, 200, logistics], marketing: [360, 200, marketing], studio: [360, 200, studio],
   recurring: [560, 230, recurring], equity: [560, 230, equity], checks: [480, 460, checks],
 };
 
