@@ -1,16 +1,37 @@
 import type { ArtName } from './Art';
 
-export type Kind = 'recurring' | 'equity';
-export type Deal = { kind: Kind; brand: string; sector: string; city: string; art: ArtName; use: string; main: [string, string]; min: string; round: string; extra: [string, string] };
+/** Real businesses, described without their names. Revenue and terms go only to approved investors. */
+export type Deal = {
+  art: ArtName;
+  title: string;
+  sector: string;
+  about: string;
+  customers: string;
+  model: string;
+  /** The same, short enough for the hero list. */
+  earns: string;
+  /** Shown on the card when BYBO or its parent has an interest in the business. */
+  related?: string;
+};
 
-/** Sample listings that show the format. Replace with real, approved deals and drop the sample labels. */
 export const DEALS: Deal[] = [
-  { kind: 'recurring', brand: 'Brand A', sector: 'Food & beverage', city: 'Bengaluru', art: 'food', use: 'Opening two new outlets', main: ['Monthly payout', 'Up to ₹15,000'], min: '₹15 lakh', round: '₹1.5 crore', extra: ['Term', '36 months'] },
-  { kind: 'equity', brand: 'Brand B', sector: 'AI software', city: 'Bengaluru', art: 'ai', use: 'Product and sales team', main: ['Equity offered', '8%'], min: '₹25 lakh', round: '₹2 crore', extra: ['Stage', 'Seed'] },
-  { kind: 'recurring', brand: 'Brand C', sector: 'Beauty retail', city: 'Hyderabad', art: 'beauty', use: 'Stock and store fit-out', main: ['Monthly payout', 'Up to ₹25,000'], min: '₹25 lakh', round: '₹2 crore', extra: ['Term', '48 months'] },
-  { kind: 'equity', brand: 'Brand D', sector: 'Proptech', city: 'Mumbai', art: 'property', use: 'Expansion to three cities', main: ['Equity offered', '10%'], min: '₹25 lakh', round: '₹3 crore', extra: ['Stage', 'Pre-Series A'] },
-  { kind: 'recurring', brand: 'Brand E', sector: 'Health & wellness', city: 'Pune', art: 'health', use: 'A second clinic', main: ['Monthly payout', 'Up to ₹15,000'], min: '₹15 lakh', round: '₹90 lakh', extra: ['Term', '36 months'] },
-  { kind: 'equity', brand: 'Brand F', sector: 'Logistics tech', city: 'Delhi NCR', art: 'logistics', use: 'Warehouse automation', main: ['Equity offered', '6%'], min: '₹50 lakh', round: '₹4 crore', extra: ['Stage', 'Seed'] },
+  {
+    art: 'ai',
+    title: 'AI lead conversion platform',
+    sector: 'AI software, B2B',
+    about: 'Answers, qualifies and follows up every customer enquiry across phone calls, WhatsApp, web chat and Instagram, then books the appointment.',
+    customers: 'Clinics, real estate, online stores, education and service businesses',
+    model: 'Monthly subscription plus usage packs',
+    earns: 'Monthly subscription',
+  },
+  {
+    art: 'property',
+    title: 'Commercial property platform',
+    sector: 'Proptech, Bengaluru',
+    about: 'Matches restaurant and retail brands with shops and showrooms for rent, ranked on real rent, catchment and competition data.',
+    customers: 'Restaurant, café and retail brands opening new outlets, and property owners',
+    model: 'One-time plans and a success fee when a lease is signed',
+    earns: 'Plans and success fees',
+    related: 'Shares ownership with BYBO Syndicate',
+  },
 ];
-
-export const LABEL: Record<Kind, string> = { recurring: 'Recurring payments', equity: 'Equity deal' };

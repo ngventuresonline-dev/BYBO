@@ -4,7 +4,7 @@ import { Wordmark } from '@/components/Wordmark';
 import { Art } from './Art';
 import { SectorIcon } from './SectorIcon';
 import { Deals } from './Deals';
-import { DEALS, LABEL } from './deals-data';
+import { DEALS } from './deals-data';
 import { ApplyForm, FounderForm } from './ApplyForm';
 
 const FACTS = [
@@ -66,20 +66,15 @@ export default function SyndicatePage() {
             <div className="syn-actions"><a href="#apply" className="syn-btn">Apply to invest</a><a href="#types" className="syn-btn syn-btn-line">Compare the two routes</a></div>
           </div>
           <div className="syn-board">
-            <div className="syn-board-top"><h2>Opportunities</h2><span>Sample listings</span></div>
-            <table>
-              <thead><tr><th scope="col">Business</th><th scope="col">Offer</th><th scope="col">Minimum</th></tr></thead>
-              <tbody>
-                {DEALS.slice(0, 5).map((d, i) => (
-                  <tr key={d.brand} style={{ animationDelay: `${250 + i * 110}ms` }}>
-                    <th scope="row"><div><SectorIcon name={d.art} /><span>{d.brand}<small>{d.sector}</small></span></div></th>
-                    <td><b data-kind={d.kind}>{d.kind === 'recurring' ? `${d.main[1]} / month` : `${d.main[1]} equity`}</b><small>{LABEL[d.kind]}</small></td>
-                    <td>{d.min}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <a href="#deals">See full details of each listing</a>
+            <div className="syn-board-top"><h2>Businesses open to investors</h2></div>
+            {DEALS.map((d, i) => (
+              <a key={d.title} href="#deals" className="syn-board-row" style={{ animationDelay: `${250 + i * 140}ms` }}>
+                <SectorIcon name={d.art} />
+                <span className="syn-board-name"><b>{d.title}</b><small>{d.sector}</small></span>
+                <span className="syn-board-fig"><small>How it earns</small><b>{d.earns}</b></span>
+              </a>
+            ))}
+            <p>Names, revenue and terms are shared with approved investors.</p>
           </div>
         </div>
       </section>
@@ -88,7 +83,7 @@ export default function SyndicatePage() {
       <section className="syn-sec syn-sec-first" id="deals">
         <div className="syn-wrap">
           <h2>Opportunities</h2>
-          <p className="syn-sub">Sample listings showing how deals are presented. Figures are illustrative. Approved investors receive live deals.</p>
+          <p className="syn-sub">Real businesses, shown without their names. Approved investors receive the name, the full financials and the terms.</p>
           <Deals />
         </div>
       </section>
@@ -167,7 +162,7 @@ export default function SyndicatePage() {
       <footer className="syn-foot">
         <div className="syn-wrap">
           <p className="syn-mark"><Wordmark /><span>Syndicate</span></p>
-          <p>BYBO Syndicate introduces investors to businesses. It is not a fund, does not hold or manage money, and does not give investment advice. Nothing on this site is an offer to sell or a solicitation to buy securities. Listings marked Sample are illustrative and are not available to invest in. Returns are not guaranteed.</p>
+          <p>BYBO Syndicate introduces investors to businesses. It is not a fund, does not hold or manage money, and does not give investment advice. Nothing on this site is an offer to sell or a solicitation to buy securities. Returns are not guaranteed.</p>
           <p>A BYBO initiative by {CONTACT.parent}, {CONTACT.city}. <a href={CONTACT.emailHref}>{CONTACT.email}</a></p>
         </div>
       </footer>
