@@ -29,7 +29,7 @@ function Intro() {
     <div className="dc-copy">
       <p className="dc-eyebrow"><BadgeCheck aria-hidden />Reviewed businesses · India</p>
       <h1>Where Indian investors meet <span>new-age businesses</span>.</h1>
-      <p className="dc-lede">Operating companies in AI, proptech and digital services, open to investors. Get approved once, then see revenue, founders and terms for every listing.</p>
+      <p className="dc-lede">Indian businesses in AI, proptech, robotics and digital services, open to investors. Get approved once, then see revenue, founders and terms for every listing.</p>
       <div className="dc-ctas"><a href="#apply" className="dc-btn">Apply to invest <ArrowRight aria-hidden /></a></div>
       <ul className="dc-stats">
         <li><IndianRupee aria-hidden /><b>₹15 lakh</b><span>minimum</span></li>

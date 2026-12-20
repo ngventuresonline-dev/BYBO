@@ -275,3 +275,10 @@ body:has(.syn) { background: #f5f4f0; }
   .dc-more { padding-left: 8px; }
   .dc-foot a { margin-left: 0; }
 }
+
+/* Brands whose logo is their name set in type, and businesses not operating yet */
+.dc .dc-ic.dc-ic-word, .dc .dc-room li.is-open .dc-ic.dc-ic-word { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; font-size: .56rem; letter-spacing: .02em; }
+.dc .dc-ic-lg.dc-ic-word { font-size: .76rem; }
+.dc-switch-word { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 700; }
+.dc-stage { font-style: normal; font-size: .68rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #fff3dc; color: #7a5410; letter-spacing: .02em; }
+.dc .dc-note-stage { background: #fff6e8; color: #6b4a12; }
