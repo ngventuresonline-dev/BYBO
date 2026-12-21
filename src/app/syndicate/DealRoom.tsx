@@ -7,7 +7,11 @@ import { DEALS, ON_REQUEST, type Deal } from './deals-data';
 const KINDS = ['All', ...DEALS.map((d) => d.kind)];
 
 function Logo({ d, big }: { d: Deal; big?: boolean }) {
-  return <span className={`dc-ic${big ? ' dc-ic-lg' : ''}`}><img src={d.logo} alt={`${d.brand} logo`} width={56} height={56} /></span>;
+  return (
+    <span className={`dc-ic${big ? ' dc-ic-lg' : ''}${d.logo ? '' : ' dc-ic-word'}`}>
+      {d.logo ? <img src={d.logo} alt={`${d.brand} logo`} width={56} height={56} /> : <span role="img" aria-label={`${d.brand} logo`}>{d.mark}</span>}
+    </span>
+  );
 }
 
 /** The hero's deal room and the full listing below it. Picking a business in the room opens it in the listing. */
@@ -36,8 +40,8 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
                 <li key={b.id} className={open ? 'is-open' : ''} style={{ animationDelay: `${200 + i * 110}ms` }}>
                   <button type="button" className="dc-row" aria-expanded={open} onClick={() => setOpenId(b.id)}>
                     <Logo d={b} />
-                    <span className="dc-biz"><b>{b.brand}<i>{b.title}</i></b><small>{b.meta}</small></span>
-                    <span className="dc-lock"><Lock aria-hidden />{ON_REQUEST}</span>
+                    <span className="dc-biz"><b>{b.brand}<i>{b.title}</i>{b.stage && <em className="dc-stage">Concept</em>}</b><small>{b.meta}</small></span>
+                    {b.revenue ? <span className="dc-lock dc-lock-open">{b.revenue}</span> : <span className="dc-lock"><Lock aria-hidden />{ON_REQUEST}</span>}
                   </button>
                   {open && (
                     <div className="dc-more">
@@ -58,7 +62,7 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
           <p className="dc-eyebrow">Listing</p>
           <h2>{d.brand} <span className="dc-cat">{d.title}</span></h2>
           <div className="dc-switch" role="group" aria-label="Choose a business">
-            {DEALS.map((b) => <button key={b.id} type="button" aria-pressed={b.id === openId} onClick={() => setOpenId(b.id)}><img src={b.logo} alt="" width={20} height={20} />{b.brand}</button>)}
+            {DEALS.map((b) => <button key={b.id} type="button" aria-pressed={b.id === openId} onClick={() => setOpenId(b.id)}>{b.logo ? <img src={b.logo} alt="" width={20} height={20} /> : <span className="dc-switch-word" aria-hidden>{b.mark?.[0]}</span>}{b.brand}</button>)}
           </div>
         </div>
         <div className="dc-bento" key={d.id}>
@@ -71,27 +75,38 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
               <em className="dc-green"><BadgeCheck aria-hidden />Reviewed</em>
               <em className="dc-green"><i className="dc-dot" />Open to investors</em>
             </span>
+            {d.stage && <p className="dc-note dc-note-stage"><Info aria-hidden />{d.stage}</p>}
             {d.note && <p className="dc-note"><Info aria-hidden />{d.note}</p>}
           </div>
           <div className="dc-tile dc-t-rev">
             <p className="dc-label">Monthly revenue</p>
-            <span className="dc-vault"><Lock aria-hidden /></span>
-            <b>{ON_REQUEST}</b>
-            <a href="#apply">Apply to see it <ArrowRight aria-hidden /></a>
+            {d.revenue ? (
+              <>
+                <span className="dc-vault"><TrendingUp aria-hidden /></span>
+                <b>{d.revenue}</b>
+                <small className="dc-rev-note">Not earning yet. Founders and terms after approval.</small>
+              </>
+            ) : (
+              <>
+                <span className="dc-vault"><Lock aria-hidden /></span>
+                <b>{ON_REQUEST}</b>
+                <a href="#apply">Apply to see it <ArrowRight aria-hidden /></a>
+              </>
+            )}
           </div>
           <div className="dc-tile dc-t-uses">
-            <p className="dc-label"><Users aria-hidden />Who uses it today</p>
+            <p className="dc-label"><Users aria-hidden />{d.stage ? 'Where it is meant to work' : 'Who uses it today'}</p>
             <ul>{d.uses.map(({ t, I }) => <li key={t}><I aria-hidden />{t}</li>)}</ul>
           </div>
           <div className="dc-tile dc-t-earn">
             <p className="dc-label"><Coins aria-hidden />How it earns</p>
             <b>{d.model}</b>
-            <p className="dc-label dc-mt"><Users aria-hidden />Customers</p>
+            <p className="dc-label dc-mt"><Users aria-hidden />{d.stage ? 'Built for' : 'Customers'}</p>
             <span>{d.customers}</span>
           </div>
           <div className="dc-tile dc-t-routes">
             <p className="dc-label">Investment routes</p>
-            <div><span><Repeat aria-hidden /><b>Recurring payments</b><small>Monthly payouts</small></span><span><TrendingUp aria-hidden /><b>Equity</b><small>Shares in the company</small></span></div>
+            <div>{!d.equityOnly && <span><Repeat aria-hidden /><b>Recurring payments</b><small>Monthly payouts</small></span>}<span><TrendingUp aria-hidden /><b>Equity</b><small>{d.equityOnly ? 'Equity only, shares in the company' : 'Shares in the company'}</small></span></div>
           </div>
           <div className="dc-tile dc-t-min"><p className="dc-label">Minimum</p><b className="dc-num">₹15,00,000</b></div>
         </div>

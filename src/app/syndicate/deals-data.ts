@@ -1,4 +1,4 @@
-import { Car, Clapperboard, Dumbbell, Film, GraduationCap, Globe, HeartPulse, Home, Layers, Megaphone, Rocket, ShoppingCart, Smartphone, Store, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { Car, Container, Factory, HardHat, Sun, Tractor, Clapperboard, Dumbbell, Film, GraduationCap, Globe, HeartPulse, Home, Layers, Megaphone, Rocket, ShoppingCart, Smartphone, Store, Users, Workflow, type LucideIcon } from 'lucide-react';
 
 /**
  * Real businesses listed on BYBO Syndicate. `meta` is each business's own
@@ -8,7 +8,15 @@ import { Car, Clapperboard, Dumbbell, Film, GraduationCap, Globe, HeartPulse, Ho
 export type Deal = {
   id: string;
   brand: string;
-  logo: string;
+  /** A logo file, or `mark` for a brand whose logo is its name set in type. */
+  logo?: string;
+  mark?: string;
+  /** Set for a business that is not operating yet; the listing then says where it is meant to work, not who uses it. */
+  stage?: string;
+  /** Shown in place of the locked revenue figure, e.g. 'Pre-revenue'. */
+  revenue?: string;
+  /** Only the equity route is offered (no monthly payouts). */
+  equityOnly?: boolean;
   site: string;
   meta: string;
   /** What kind of business it is, in a few words. */
@@ -80,6 +88,23 @@ export const DEALS: Deal[] = [
       { t: 'Brand films and short videos', I: Film },
     ],
     note: 'BYBO runs BYBO Syndicate',
+  },
+  {
+    // ZERAW's site has no meta description or logo file: `meta` is its own hero line, and its mark is the word itself.
+    id: 'zeraw', brand: 'ZERAW', mark: 'ZERAW', site: 'zeraw.bconclub.com',
+    meta: 'Z1 is an autonomous handler for heavy work. It hauls, follows and scouts, at any size.',
+    title: 'Autonomous machines for heavy work', kind: 'Robotics', sector: 'Robotics, India',
+    customers: 'Yards, factories, building sites, solar parks and farms that move heavy material by hand today',
+    model: 'Not stated yet', earns: 'Not stated yet',
+    revenue: 'Pre-revenue', equityOnly: true,
+    stage: 'Concept stage. No machine has been built or tested yet; sizes are design targets.',
+    uses: [
+      { t: 'Yards', I: Container },
+      { t: 'Factories', I: Factory },
+      { t: 'Building sites', I: HardHat },
+      { t: 'Solar parks', I: Sun },
+      { t: 'Farms', I: Tractor },
+    ],
   },
 ];
 
