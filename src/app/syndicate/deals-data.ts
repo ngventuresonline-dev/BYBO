@@ -13,6 +13,10 @@ export type Deal = {
   mark?: string;
   /** Set for a business that is not operating yet; the listing then says where it is meant to work, not who uses it. */
   stage?: string;
+  /** Shown in place of the locked revenue figure, e.g. 'Pre-revenue'. */
+  revenue?: string;
+  /** Only the equity route is offered (no monthly payouts). */
+  equityOnly?: boolean;
   site: string;
   meta: string;
   /** What kind of business it is, in a few words. */
@@ -92,6 +96,7 @@ export const DEALS: Deal[] = [
     title: 'Autonomous machines for heavy work', kind: 'Robotics', sector: 'Robotics, India',
     customers: 'Yards, factories, building sites, solar parks and farms that move heavy material by hand today',
     model: 'Not stated yet', earns: 'Not stated yet',
+    revenue: 'Pre-revenue', equityOnly: true,
     stage: 'Concept stage. No machine has been built or tested yet; sizes are design targets.',
     uses: [
       { t: 'Yards', I: Container },

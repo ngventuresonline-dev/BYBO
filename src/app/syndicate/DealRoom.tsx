@@ -41,7 +41,7 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
                   <button type="button" className="dc-row" aria-expanded={open} onClick={() => setOpenId(b.id)}>
                     <Logo d={b} />
                     <span className="dc-biz"><b>{b.brand}<i>{b.title}</i>{b.stage && <em className="dc-stage">Concept</em>}</b><small>{b.meta}</small></span>
-                    <span className="dc-lock"><Lock aria-hidden />{ON_REQUEST}</span>
+                    {b.revenue ? <span className="dc-lock dc-lock-open">{b.revenue}</span> : <span className="dc-lock"><Lock aria-hidden />{ON_REQUEST}</span>}
                   </button>
                   {open && (
                     <div className="dc-more">
@@ -80,9 +80,19 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
           </div>
           <div className="dc-tile dc-t-rev">
             <p className="dc-label">Monthly revenue</p>
-            <span className="dc-vault"><Lock aria-hidden /></span>
-            <b>{ON_REQUEST}</b>
-            <a href="#apply">Apply to see it <ArrowRight aria-hidden /></a>
+            {d.revenue ? (
+              <>
+                <span className="dc-vault"><TrendingUp aria-hidden /></span>
+                <b>{d.revenue}</b>
+                <small className="dc-rev-note">Not earning yet. Founders and terms after approval.</small>
+              </>
+            ) : (
+              <>
+                <span className="dc-vault"><Lock aria-hidden /></span>
+                <b>{ON_REQUEST}</b>
+                <a href="#apply">Apply to see it <ArrowRight aria-hidden /></a>
+              </>
+            )}
           </div>
           <div className="dc-tile dc-t-uses">
             <p className="dc-label"><Users aria-hidden />{d.stage ? 'Where it is meant to work' : 'Who uses it today'}</p>
@@ -96,7 +106,7 @@ export function DealRoom({ intro }: { intro: ReactNode }) {
           </div>
           <div className="dc-tile dc-t-routes">
             <p className="dc-label">Investment routes</p>
-            <div><span><Repeat aria-hidden /><b>Recurring payments</b><small>Monthly payouts</small></span><span><TrendingUp aria-hidden /><b>Equity</b><small>Shares in the company</small></span></div>
+            <div>{!d.equityOnly && <span><Repeat aria-hidden /><b>Recurring payments</b><small>Monthly payouts</small></span>}<span><TrendingUp aria-hidden /><b>Equity</b><small>{d.equityOnly ? 'Equity only, shares in the company' : 'Shares in the company'}</small></span></div>
           </div>
           <div className="dc-tile dc-t-min"><p className="dc-label">Minimum</p><b className="dc-num">₹15,00,000</b></div>
         </div>

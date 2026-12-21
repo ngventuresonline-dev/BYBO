@@ -363,3 +363,5 @@ body:has(.syn) { background: #f5f4f0; }
   .dc .dc-biz small { -webkit-line-clamp: 3; }
   .dc .dc-apply { gap: 48px; }
 }
+.dc .dc-lock.dc-lock-open { background: #fff6e8; color: #6b4a12; }
+.dc .dc-rev-note { color: #c9c3d8; font-size: .92rem; line-height: 1.5; }
